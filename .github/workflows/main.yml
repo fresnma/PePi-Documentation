@@ -7,14 +7,19 @@ on:
 jobs:
   pages:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    permissions:
-      pages: write
-      id-token: write
     steps:
+      - uses: actions/checkout@v4
+
       - id: deployment
         uses: sphinx-notes/pages@v3
         with:
           documentation_path: docs/source
+          publish: false
+
+      - name: Disable Jekyll
+        run: touch "${{ steps.deployment.outputs.artifact }}/.nojekyll"
+
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ${{ steps.deployment.outputs.artifact }}
