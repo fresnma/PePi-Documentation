@@ -6,8 +6,6 @@ release = '1.0'
 extensions = [
   "myst_parser",
   "sphinxcontrib.mermaid",
-  "sphinx.ext.graphviz",
-  "sphinx_inline_svg",
 ]
 
 # -- GraphViz configuration ----------------------------------
