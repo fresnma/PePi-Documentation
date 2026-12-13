@@ -1,0 +1,4 @@
+myst-parser
+sphinx
+sphinx_book_theme
+sphinxcontrib.mermaid
