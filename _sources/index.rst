@@ -11,12 +11,6 @@ Main page
    fishRegions
 
 
-Indexes and tables
-==================
-* :ref:`genindex`
-* :ref:`modindex`
-* :ref:`search`
-
 
 
 
