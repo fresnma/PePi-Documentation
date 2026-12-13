@@ -6,7 +6,12 @@ release = '1.0'
 extensions = [
   "myst_parser",
   "sphinxcontrib.mermaid",
+  "sphinx.ext.graphviz",
+  "sphinx_inline_svg",
 ]
+
+# -- GraphViz configuration ----------------------------------
+graphviz_output_format = 'svg'
 
 # Render in the browser with mermaid.js (default for HTML output)
 mermaid_output_format = "raw"
@@ -42,4 +47,7 @@ html_title = "Petit Planet Unofficial Script Visualizations"
 html_permalinks_icon = '\N{SECTION SIGN}'
 html_theme = 'sphinx_book_theme'
 html_static_path = ["_static"]
-html_css_files = ["custom.css"]
+
+def setup(app):
+  app.add_js_file("https://unpkg.com/@panzoom/panzoom@4.5.1/dist/panzoom.min.js")
+  app.add_js_file("js/img-zoom-init.js")
