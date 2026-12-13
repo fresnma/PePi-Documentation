@@ -1,0 +1,37 @@
+
+/* =====================================
+   Wikipedia-inspired typography
+   ===================================== */
+
+html {
+    /* Main text */
+    --pst-font-family-base:
+        Arial, Helvetica, sans-serif;
+
+    /* Headings */
+    --pst-font-family-heading:
+        "Linux Libertine", Georgia, "Times New Roman", serif;
+
+    /* Code */
+    --pst-font-family-monospace:
+        "Consolas", "Courier New", monospace;
+
+    /* Text sizing */
+    --pst-font-size-base: 16px;
+}
+
+/* Ensure article text uses the selected font */
+body {
+    font-family: var(--pst-font-family-base) !important;
+}
+
+/* Wikipedia-style serif headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--pst-font-family-heading) !important;
+    font-weight: normal;
+}
+
+/* Code blocks */
+pre, code {
+    font-family: var(--pst-font-family-monospace) !important;
+}

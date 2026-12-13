@@ -1,0 +1,83 @@
+flowchart TD
+    Start([Start]) --> Water[/Water tile/]
+    Water --> TileType{Tile type?}
+
+    subgraph Ocean
+        SeaOff{"Sea Offshore<br/>distance = 4-5?"}
+        OceanRegion[Ocean region]
+        Note1["Offshore distances are<br/>calculated per each water tile"]
+    end
+
+    TileType -- Sea --> SeaOff
+    SeaOff -- Yes --> OceanRegion
+    SeaOff -- No --> End
+    OceanRegion --> End
+
+    TileType -- Freshwater --> OffDist{"Offshore<br/>distance = 2-4?"}
+    OffDist -- No --> End
+
+    subgraph Lakes
+        Rect{"6x6 same-height<br/>rectangle?"}
+        LakeH{"Height ≤ 1?"}
+        Lowland[Lowland Lake]
+        Mountain[Mountain Lake]
+        Replace6["Replace region<br/>within 6 tiles"]
+    end
+
+    OffDist -- Yes --> Rect
+    Rect -- Yes --> LakeH
+    LakeH -- "Yes (0-1)" --> Lowland
+    LakeH -- "Yes (2-9)" --> Mountain
+    Lowland --> Replace6
+    Mountain --> Replace6
+    Replace6 --> End
+
+    subgraph WaterfallBottom [Waterfall bottom]
+        Contains{"Contains waterfall<br/>bottom tile?"}
+        WFHeight{"Waterfall height<br/>≤ 2"}
+        WFBottom[Waterfall bottom]
+        Replace9["Replace region<br/>within 9 tiles"]
+    end
+
+    Rect -- No --> Contains
+    Contains -- Yes --> WFHeight
+    WFHeight -- "Yes (2-9)" --> WFBottom
+    WFBottom --> Replace9
+    Replace9 --> End
+
+    subgraph River
+        RiverH{"Height?"}
+        R1[River region 1]
+        R2[River region 2]
+        R3[River region 3]
+        Note2["All river regions use<br/>the same fish spawn list"]
+    end
+
+    Contains -- No --> RiverH
+    WFHeight -- "No (0-1)" --> RiverH
+    RiverH -- "= 0" --> R1
+    RiverH -- "= 1" --> R2
+    RiverH -- "= 2-9" --> R3
+    R1 --> End
+    R2 --> End
+    R3 --> End
+
+    End([End])
+
+    %% Styling
+    classDef decision fill:#faff8a,stroke:#000,color:#000;
+    classDef result fill:#7dff6e,stroke:#000,color:#000;
+    classDef terminal fill:#ff9ad5,stroke:#000,color:#000;
+    classDef input fill:#7df3ff,stroke:#000,color:#000;
+    classDef note fill:#fff,stroke:#666,stroke-dasharray:4 3,color:#000;
+
+    class TileType,SeaOff,OffDist,Rect,LakeH,Contains,WFHeight,RiverH decision;
+    class OceanRegion,Lowland,Mountain,Replace6,WFBottom,Replace9,R1,R2,R3 result;
+    class Start,End terminal;
+    class Water input;
+    class Note1,Note2 note;
+
+    style Ocean fill:#b3c6de,stroke:#8aa
+    style Lakes fill:#90caf9,stroke:#6ab
+    style WaterfallBottom fill:#dde8cc,stroke:#bb9
+    style River fill:#fdc3a0,stroke:#d97
